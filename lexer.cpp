@@ -23,7 +23,7 @@ token Lexer::next_token() {
         
             pos += 2;
             while (pos + 1 < input.size()) {
-                if (input[pos] == '\n') { ++line; col = 1; ++pos; continue; }
+                if (input[pos] == '\n') { ++line; column = 1; ++pos; continue; }
                 if (input[pos] == '*' && input[pos + 1] == '/') { pos += 2; break; }
                 ++pos;
             }
@@ -31,8 +31,8 @@ token Lexer::next_token() {
         }
         if (is_space_ch(ch)) {
             
-            if (ch == '\n') { ++line; col = 1; }
-            else ++col;
+            if (ch == '\n') { ++line; column = 1; }
+            else ++column;
             ++pos;
             continue;
         }
@@ -40,18 +40,18 @@ token Lexer::next_token() {
     }
 
     if (pos >= input.size()) {
-        return { token_type::EOF_TOKEN, "", line, col };
+        return { token_type::EOF_TOKEN, "", line, column };
     }
 
     int start_line = line;
-    int start_col  = col;
+    int start_col  = column;
     char ch = input[pos];
 
     
     auto advance = [&]() -> char {
         char c = input[pos++];
-        if (c == '\n') { ++line; col = 1; }
-        else ++col;
+        if (c == '\n') { ++line; column = 1; }
+        else ++column;
         return c;
     };
 
@@ -116,9 +116,14 @@ token Lexer::next_token() {
         return token{ token_type::SEMICOLON, std::string(";"), start_line, start_col };
     }
 
+    if (ch == '.') {
+        advance();
+        return token{ token_type::DOT, std::string("."), start_line, start_col };
+    }
+
     
     const std::string two_char_ops[] = { "==", "!=", "<=", ">=", "+=", "-=", "*=", "/=", "&&", "||" };
-    const std::string one_char_ops = "=+-*/!<>";
+    const std::string one_char_ops = "=+-*/%!<>()";
 
     if (one_char_ops.find(ch) != std::string::npos) {
         std::string op;

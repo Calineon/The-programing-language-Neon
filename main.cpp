@@ -14,7 +14,7 @@ static std::string make_output_names(const std::string& input, std::string& out_
     auto pos_dot = filename.find_last_of('.');
     std::string stem = (pos_dot == std::string::npos) ? filename : filename.substr(0, pos_dot);
 
-    out_cpp = stem + ".cpp";
+    out_cpp = stem + "_neon.cpp";
     return stem + "_neon_out";
 }
 
@@ -80,4 +80,12 @@ int compile_neon(const std::string& filename) {
         std::cerr << "Error: " << ex.what() << std::endl;
         return 1;
     }
+}
+
+int main(int argc, char** argv) {
+    if (argc != 2) {
+        std::cerr << "Usage: neon <file.Neon>" << std::endl;
+        return 1;
+    }
+    return compile_neon(std::string(argv[1]));
 }

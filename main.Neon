@@ -1,8 +1,8 @@
-Laod std.io
-program calculator begin 
-print "print to first number";
-int number1;
-char character;
-int number2;
-int result;
-program end;
+Load std.io
+program calculator begin
+int number1 = 10;
+int number2 = 5;
+int result = number1 + number2;
+print "Result:";
+print result;
+end

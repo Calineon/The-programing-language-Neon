@@ -11,6 +11,7 @@ enum class token_type {
     STRING,
     NUMBER,
     SEMICOLON,
+    DOT,
     OPERATOR,
     ERROR,
     EOF_TOKEN
@@ -23,11 +24,11 @@ struct token {
     int column = 1;
 };
 
-token_type getType(token_type type){
+inline token_type getType(token_type type){
 return type;
 }
 
-std::string getValue(std::string value){
+inline std::string getValue(std::string value){
 return value;
 }
 inline std::string token_type_to(token_type type) {
@@ -37,6 +38,7 @@ inline std::string token_type_to(token_type type) {
         case token_type::STRING:      return "STRING";
         case token_type::NUMBER:      return "NUMBER";
         case token_type::SEMICOLON:   return "SEMICOLON";
+        case token_type::DOT:         return "DOT";
         case token_type::OPERATOR:    return "OPERATOR";
         case token_type::ERROR:       return "ERROR";
         case token_type::EOF_TOKEN:   return "EOF";
@@ -53,8 +55,8 @@ private:
 
     
     inline static const std::unordered_set<std::string> keywords{
-        "if", "program", "int", "while", "print", "else", "return",
-        "Load", "begin", "end"
+        "if", "program", "int", "double", "char", "string", "while",
+        "print", "else", "return", "Load", "Laod", "begin", "end"
     };
 
 public:

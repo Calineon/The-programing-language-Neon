@@ -1,9 +1,34 @@
 # The-programing-language-Neon
-This my language programming 
-🌌 Neon Programming Language
-Current Project Status: Early Development (Lexer Prototype)
+Neon is an educational programming-language prototype that compiles `.Neon` source files to C++17 and runs the generated executable.
 
-Neon is a custom programming language created for learning compiler design and simple game development. Compiles to C++ or ASM with block-based syntax that eliminates curly braces.
+## Build
+
+```sh
+make
+./neon main.Neon
+```
+
+For example:
+
+```text
+Load std.io
+program Hello begin
+    int answer = 40 + 2;
+    print "Hello from Neon";
+    print answer;
+end
+```
+
+Supported syntax currently includes:
+
+- `program Name begin ... end`
+- `program Name begin ... program Name end`
+- `Load std.io`
+- `int`, `double`, `char`, and `string` declarations
+- variable initialization and assignment
+- integer arithmetic with `+`, `-`, `*`, `/`, and `%`
+- `print <expression>;`
+- comments with `//` and `/* ... */`
 
 🎯 Project Purpose
 Primary Goal: Educational language for beginners that teaches lexer/parser concepts while being simpler than C++ but faster than interpreters.

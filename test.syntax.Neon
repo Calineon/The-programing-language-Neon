@@ -1,4 +1,4 @@
-Load std.io 
+Load std.io
 program HelloWorld begin
     print "Hello world";
 program HelloWorld end

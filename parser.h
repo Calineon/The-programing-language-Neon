@@ -6,22 +6,30 @@
 #include <string>
 #include <iostream>
 #include <stdexcept>
+#include <utility>
 
 struct AstNode {
     std::string type;
     std::string value;
     std::vector<AstNode> children;
+
+    AstNode(std::string type = "", std::string value = "")
+        : type(std::move(type)), value(std::move(value)) {}
 };
 
 class Parser {
     Lexer& lexer;
-    token current;
+    token current{};
 
 
-    void advance() { current = lexer.next_token(); }
+    token advance() {
+        token result = current;
+        current = lexer.next_token();
+        return result;
+    }
 
     
-    void expect(token_type type, const std::string& value = "") {
+    token expect(token_type type, const std::string& value = "") {
         if (current.type != type || (!value.empty() && current.value != value)) {
             std::string msg = "Parse error at " + std::to_string(current.line) + ":" +
                               std::to_string(current.column) + ": expected ";
@@ -30,7 +38,9 @@ class Parser {
             msg += ", got '" + current.value + "'";
             throw std::runtime_error(msg);
         }
+        token result = current;
         advance();
+        return result;
     }
 
     
@@ -41,6 +51,7 @@ class Parser {
 
     
     AstNode parse_expr();
+    AstNode parse_primary();
     AstNode parse_statement();
 
 public:

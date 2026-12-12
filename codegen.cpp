@@ -47,11 +47,27 @@ std::string generate_c(const AstNode& node) {
         return std::string(); 
     }
     else if (node.type == "var_decl") {
-    
-        if (node.children.empty()) return std::string("// error: var_decl missing initializer");
-        std::string rhs = generate_c(node.children[0]);
-        
-        return std::string("int ") + node.value + " = " + rhs + ";";
+        std::string type = "int";
+        bool has_initializer = false;
+        std::string rhs;
+        for (const auto& child : node.children) {
+            if (child.type == "type") type = child.value;
+            else if (!has_initializer) {
+                has_initializer = true;
+                rhs = generate_c(child);
+            }
+        }
+        if (type == "double") type = "double";
+        else if (type == "char") type = "char";
+        else if (type == "string") type = "std::string";
+        else type = "int";
+        if (!has_initializer) {
+            if (type == "char") return type + " " + node.value + " = '\\0';";
+            if (type == "std::string") return type + " " + node.value + ";";
+            if (type == "double") return type + " " + node.value + " = 0.0;";
+            return type + " " + node.value + " = 0;";
+        }
+        return type + " " + node.value + " = " + rhs + ";";
     }
     else if (node.type == "print") {
         if (node.children.empty()) return std::string("cout << endl;");
@@ -82,6 +98,11 @@ std::string generate_c(const AstNode& node) {
     }
     else if (node.type == "id") {
         return node.value;
+    }
+    else if (node.type == "binary") {
+        if (node.children.size() != 2) return "0";
+        return "(" + generate_c(node.children[0]) + " " + node.value + " " +
+               generate_c(node.children[1]) + ")";
     }
 
     
